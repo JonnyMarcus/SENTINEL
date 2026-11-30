@@ -66,6 +66,12 @@ void system_info_print(const SystemInfo *info)
     {
         return;
     }
-
-    printf("");
+    printf("\n---------=======System Info=======---------\n");
+    printf("Architecture: %s\n", info->architecture);
+    printf("Processors: %" PRIu32 "\n", info->logical_processors_count);
+    printf("Page size: %" PRIu32 "bytes \n", info->page_size_bytes);
+    printf("total RAM: %.2f GiB \n", (double)info->total_ram_bytes / (1024.0 * 1024.0 * 1024.0));
+    printf("Available RAM:  %.2f GiB \n", (double)info->available_ram_bytes / (1024.0 * 1024.0 * 1024.0));
+    printf("Memory Usage: %" PRIu32 "%%\n", info->memory_load_percent);
+    printf("-----------------------------------------------------\n");
 }
